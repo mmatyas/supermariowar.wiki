@@ -49,19 +49,24 @@ servers:
   - www.smwstuff.net
 ```
 
-### Advanced Compiling:
+### Advanced Compiling (with SDL2 i.e. -DUSE_SDL2_LIBS=1 cmake flag):
 
 If you wish to use the `cmake .. -DUSE_SDL2_LIBS=1` then you need to install some dependencies first:
 
 taken from here: https://solarianprogrammer.com/2015/01/22/raspberry-pi-raspbian-getting-started-sdl-2/:
 ```
-# Potential Dependencies?:
+Potential Dependencies?:
+
+(also you can try installing from the retropie setup script with 
+cd RetroPie
+sudo ./retropie_packages sdl2
+)
 
 sudo apt-get update
 sudo apt-get upgrade
 sudo apt-get install build-essential libfreeimage-dev libopenal-dev libpango1.0-dev libsndfile-dev libudev-dev libasound2-dev libjpeg8-dev libtiff5-dev libwebp-dev automake
 
-# Install SDL 2.0:
+Install SDL 2.0:
 
 cd ~
 sudo wget https://www.libsdl.org/release/SDL2-2.0.3.tar.gz
@@ -71,7 +76,7 @@ cd SDL2-2.0.3 && mkdir build && cd build
 make -j 4
 sudo make install
 
-# Install smpeg2:
+Install smpeg2:
 
 cd ~
 sudo wget http://www.libsdl.org/projects/smpeg/release/smpeg2-2.0.0.tar.gz
@@ -81,7 +86,7 @@ cd smpeg2-2.0.0 && mkdir build && cd build
 make -j 4
 sudo make install
 
-# Install SDL 2.0 Mixer:
+Install SDL 2.0 Mixer:
 
 cd ~
 sudo wget http://www.libsdl.org/projects/SDL_mixer/release/SDL2_mixer-2.0.0.tar.gz
@@ -91,7 +96,7 @@ cd SDL2_mixer-2.0.0 && mkdir build && cd build
 make -j 4
 sudo make install
 
-# Install SDL Image:
+Install SDL Image:
 
 cd ~
 sudo wget http://www.libsdl.org/projects/SDL_image/release/SDL2_image-2.0.0.tar.gz
@@ -100,6 +105,21 @@ cd SDL2_image-2.0.0 && mkdir build && cd build
 ../configure
 make -j 4
 sudo make install
+
+Starting the game:
+in `/home/pi/.bashrc`
+add
+```
+export LD_LIBRARY_PATH=/usr/local/lib
+```
+sudo reboot
+
+at the end
+then
+
+cd /supermariowar/Build/Binaries/Releases
+./smw ../../../data
+```
 ```
 
 Windows DLLS
