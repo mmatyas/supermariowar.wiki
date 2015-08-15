@@ -37,10 +37,11 @@ cd /supermariowar/Build/Binaries/Releases
 #### Connect to Network
 
 create folder
+```
 mkdir /home/pi/.smw  
-and chown pi:pi .smw (if made as root)
-
-then when you've opened the game once servers.yml will be created and you can manually edit it.
+chown pi:pi .smw (if made as root)
+```
+then when you've opened the game once `servers.yml` will be created and you can manually edit it.
 ```
 player_name: yourname
 servers:
