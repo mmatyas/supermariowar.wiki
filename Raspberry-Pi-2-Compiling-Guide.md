@@ -101,3 +101,7 @@ cd SDL2_image-2.0.0 && mkdir build && cd build
 make -j 4
 sudo make install
 ```
+
+Windows DLLS
+
+https://anonfiles.com/file/1428541e1cac7288fbc7c205b7fb3ade
