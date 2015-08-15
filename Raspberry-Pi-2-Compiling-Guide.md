@@ -17,10 +17,7 @@ remove this part:
      MESSAGE( STATUS "64 bit architecture detected size of void * is " ${SIZEOF_VOID_P})
  ENDIF()
 ```
-under todo in `/cmake/PlatformArm.cmake` add this line in place of what is there:
-```
-set(ARM_FLAGS "${ARM_FLAGS} -march=armv7-a -mfpu=vfp -mfloat-abi=hard")
-```
+
 #### Finish Building and Compiling
 ```
 mkdir Build && cd Build
@@ -124,3 +121,10 @@ cd /supermariowar/Build/Binaries/Releases
 Windows DLLS
 
 https://anonfiles.com/file/1428541e1cac7288fbc7c205b7fb3ade
+
+OLD COMPILING GUIDE OPTIONS (OUTDATED)
+```
+under todo in `/cmake/PlatformArm.cmake` add this line in place of what is there:
+
+set(ARM_FLAGS "${ARM_FLAGS} -march=armv7-a -mfpu=vfp -mfloat-abi=hard")
+```
