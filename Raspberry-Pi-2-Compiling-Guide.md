@@ -48,7 +48,7 @@ servers:
 
 ### Advanced Compiling (with SDL2 i.e. -DUSE_SDL2_LIBS=1 cmake flag):
 
-If you wish to use the `cmake .. -DUSE_SDL2_LIBS=1` then you need to install some dependencies first:
+If you wish to use the ``make smw && make smw-server .. -DUSE_SDL2_LIBS=1` then you need to install some dependencies first:
 
 taken from here: https://solarianprogrammer.com/2015/01/22/raspberry-pi-raspbian-getting-started-sdl-2/:
 ```
