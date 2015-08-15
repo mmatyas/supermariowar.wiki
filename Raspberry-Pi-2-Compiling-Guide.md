@@ -61,7 +61,8 @@ Potential Dependencies?:
 cd RetroPie
 sudo ./retropie_packages sdl2
 )
-
+I run from the setup script ignore the section between the hashes and continue to smpeg2
+######################################################
 sudo apt-get update
 sudo apt-get upgrade
 sudo apt-get install build-essential libfreeimage-dev libopenal-dev libpango1.0-dev libsndfile-dev libudev-dev libasound2-dev libjpeg8-dev libtiff5-dev libwebp-dev automake
@@ -75,6 +76,7 @@ cd SDL2-2.0.3 && mkdir build && cd build
 ../configure --disable-pulseaudio --disable-esd --disable-video-mir --disable-video-wayland --disable-video-x11 --disable-video-opengl --host=armv7l-raspberry-linux-gnueabihf 
 make -j 4
 sudo make install
+###########################################################
 
 Install smpeg2:
 
