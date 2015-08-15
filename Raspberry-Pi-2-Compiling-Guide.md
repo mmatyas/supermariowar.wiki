@@ -21,7 +21,7 @@ remove this part:
 #### Finish Building and Compiling
 ```
 mkdir Build && cd Build
-cmake .. (optional flag -DUSE_SDL2_LIBS=1 or debug build: cmake -DCMAKE_BUILD_TYPE=Debug)
+cmake .. (optional flag -DUSE_SDL2_LIBS=1 or debug build: cmake .. -DCMAKE_BUILD_TYPE=Debug)
 make -j4
 ```
 #### Run
