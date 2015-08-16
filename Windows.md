@@ -6,7 +6,7 @@ Extract the zip file where you'd like
 
 ## Connect to Network
 
-in your username folder `C:\Users\UserName` there will be a folder called `.smw` if you can't see it then you either need to create the folder manually. 
+in your username folder `C:\Users\UserName` there will be a folder called `.smw` if you can't see it then you need to create the folder manually. 
 
 After you've run the game once (and exited the game), a file called `servers.yml` will be created:
 
