@@ -19,3 +19,5 @@ servers:
   - www.smwstuff.net
   - 192.168.0.1
 ```
+
+If you wish to connect over a network at least one person has to be running smw-server to host, otherwise you won't be able to connect.
