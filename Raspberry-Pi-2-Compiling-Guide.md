@@ -102,7 +102,7 @@ sudo wget http://www.libsdl.org/projects/SDL_image/release/SDL2_image-2.0.0.tar.
 tar zxvf SDL2_image-2.0.0.tar.gz
 cd SDL2_image-2.0.0 && mkdir build && cd build
 ../configure
-make smw && make smw-server -j 4
+make -j 4 smw && make -j 4 smw-server
 sudo make install
 
 Starting the game:
