@@ -17,4 +17,5 @@ player_name: yourname
 servers:
   - localhost
   - www.smwstuff.net
+  - 192.168.0.1
 ```
