@@ -8,7 +8,7 @@ Extract the zip file where you'd like
 
 in your username folder `C:\Users\UserName` there will be a folder called `.smw` if you can't see it then you either need enable viewing hidden files or create the folder manually. 
 
-After you've run the game once, a file called `servers.yml` will be created:
+After you've run the game once (and exited the game), a file called `servers.yml` will be created:
 
 you can manually add IP addresses
 
