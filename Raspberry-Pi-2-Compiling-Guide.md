@@ -149,4 +149,5 @@ save as smw.sh
     make -j 4
 ```
 sudo chmod +x smw.sh
+
 sudo ./smw.sh
