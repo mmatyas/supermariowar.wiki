@@ -106,20 +106,17 @@ sed -i '/IF( ${SIZEOF_VOID_P} STREQUAL  "8" )/{N;N;N;d;}' /home/pi/supermariowar
 mkdir Build && cd Build
 cmake .. -DUSE_SDL2_LIBS=1
 make -j 4 smw && make -j 4 smw-server
+sed -i -e '$i \export LD_LIBRARY_PATH=/usr/local/lib' /home/pi/.bashrc
 ```
 
 sudo chmod +x smwsdl2.sh
 
 ./smwsdl2.sh
 
-Starting the game:
-in `/home/pi/.bashrc`
-add at the end:
-export LD_LIBRARY_PATH=/usr/local/lib
-
 sudo reboot
 
 then
 
 cd /supermariowar/Build/Binaries/Releases
+
 ./smw ../../../data
