@@ -95,6 +95,16 @@ cd SDL2_mixer-2.0.0 && mkdir build && cd build
 make -j 4
 sudo make install
 
+# Install SDL 2.0 Image:
+
+cd ~
+sudo wget http://www.libsdl.org/projects/SDL_image/release/SDL2_image-2.0.0.tar.gz
+tar zxvf SDL2_image-2.0.0.tar.gz
+cd SDL2_image-2.0.0 && mkdir build && cd build
+../configure
+make -j 4
+sudo make install
+
 
 make -j 4 smw && make -j 4 smw-server
 
