@@ -139,4 +139,4 @@ save as smw.sh
 ```
 sudo chmod +x smw.sh
 
-sudo ./smw.sh
+./smw.sh
