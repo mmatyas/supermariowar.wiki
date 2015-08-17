@@ -209,4 +209,5 @@ make -j 4 smw && make -j 4 smw-server
 ```
 
 sudo chmod +x smwsdl2.sh
+
 ./smwsdl2.sh
