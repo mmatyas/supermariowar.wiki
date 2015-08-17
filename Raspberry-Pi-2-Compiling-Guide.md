@@ -135,6 +135,7 @@ set(ARM_FLAGS "${ARM_FLAGS} -march=armv7-a -mfpu=vfp -mfloat-abi=hard")
 # Install Script:
 
 cd ~
+
 save as smw.sh
 ```
 #!/usr/bin/env bash
