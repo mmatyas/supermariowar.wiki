@@ -39,6 +39,21 @@ servers:
   - localhost
   - www.smwstuff.net
 ```
+# Debug Build:
+
+```
+#!/usr/bin/env bash
+    git clone https://github.com/mmatyas/supermariowar.git
+    cd supermariowar
+    git submodule update --init
+    unzip data.zip
+    mkdir Build && cd Build
+    cmake .. -DCMAKE_BUILD_TYPE=Debug
+    make -j 4
+```
+cd /supermariowar/Build/Binaries/Debug
+
+./smw ../../../data
 
 # SDL2 Script
 
