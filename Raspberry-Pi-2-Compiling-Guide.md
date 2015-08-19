@@ -9,7 +9,6 @@ save as smw.sh
     cd supermariowar
     git submodule update --init
     unzip data.zip
-    sed -i '/IF( ${SIZEOF_VOID_P} STREQUAL  "8" )/{N;N;N;d;}' /home/pi/supermariowar/dependencies/lz4/cmake_unofficial/CMakeLists.txt
     mkdir Build && cd Build
     cmake ..
     make -j 4
