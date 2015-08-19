@@ -39,7 +39,7 @@ servers:
   - localhost
   - www.smwstuff.net
 ```
-# Debug Build:
+# Debug Build Script:
 
 ```
 #!/usr/bin/env bash
