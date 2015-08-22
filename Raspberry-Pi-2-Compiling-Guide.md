@@ -5,9 +5,8 @@ cd ~
 save as smw.sh
 ```
 #!/usr/bin/env bash
-    git clone https://github.com/mmatyas/supermariowar.git
+    git clone --recursive https://github.com/mmatyas/supermariowar.git
     cd supermariowar
-    git submodule update --init
     unzip data.zip
     mkdir Build && cd Build
     cmake ..
@@ -43,9 +42,8 @@ servers:
 
 ```
 #!/usr/bin/env bash
-    git clone https://github.com/mmatyas/supermariowar.git
+    git clone --recursive https://github.com/mmatyas/supermariowar.git
     cd supermariowar
-    git submodule update --init
     unzip data.zip
     mkdir Build && cd Build
     cmake .. -DCMAKE_BUILD_TYPE=Debug
@@ -112,9 +110,8 @@ sudo make install
 # Install Super Mario War SDL2
 
 cd ~
-git clone https://github.com/mmatyas/supermariowar.git
+git clone --recursive https://github.com/mmatyas/supermariowar.git
 cd supermariowar
-git submodule update --init
 unzip data.zip
 mkdir Build && cd Build
 cmake .. -DUSE_SDL2_LIBS=1
