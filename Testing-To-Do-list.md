@@ -1,0 +1,3 @@
+- Test to see if all gamemodes work
+- Test to see which maps have buggy features and if so which features are causing the bugs
+- Test which powerups work/don't work online
