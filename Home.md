@@ -1,1 +1,1 @@
-Welcome to the supermariowar wiki!
+Welcome to the Super Mario War wiki!
