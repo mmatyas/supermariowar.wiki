@@ -1,6 +1,4 @@
-# Emscripten port
-
-## Patch
+### Patch
 
 Due to some issues with SDL2_mixer, you should apply this patch before building:
 
@@ -51,7 +49,7 @@ index 4b9b31c..a5ba926 100644
 
 ```
 
-# Build steps
+### Build steps
 
 ```sh
 unzip data.zip
