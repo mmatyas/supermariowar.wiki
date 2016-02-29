@@ -1,6 +1,25 @@
-### Patch
+### 1. Build SDL2_mixer
 
-Due to some issues with SDL2_mixer, you should apply this patch before building:
+I'll download it to `dependencies/SDL2_mixer`, build in `dependencies/SDL2_mixer/build`, and `make install` to `dependencies/SDL2_mixer/installdir`. You can use different locations, just don't forget to change the paths in the following steps.
+
+```sh
+hg clone https://hg.libsdl.org/SDL_mixer SDL2_mixer
+cd SDL2_mixer
+mkdir build && cd build
+emconfigure ../configure \
+  CFLAGS="-O3 -s USE_OGG=1 -s USE_VORBIS=1" \
+  --prefix=`pwd`/../installdir \
+  --disable-sdltest --disable-shared \
+  --enable-music-ogg --disable-music-mp3 \
+  --disable-music-flac --disable-music-midi --disable-music-mod
+emmake make install
+```
+
+The SDL2_mixer lib should be now in `installdir/lib/`.
+
+### 2. Add the include path
+
+You have to tell where `SDL_mixer.h` is:
 
 ```diff
 diff --git a/CMakeLists.txt b/CMakeLists.txt
@@ -13,48 +32,39 @@ index fb20bb5..cddfdcf 100644
  	add_subdirectory(dependencies/yaml-cpp-noboost)
 +
 +	# SDL2_mixer
-+	include_directories(dependencies/SDL2_mixer/build/include/SDL2)
-+	add_subdirectory(dependencies/SDL2_mixer)
++	include_directories(dependencies/SDL2_mixer/installdir/include/SDL2)
  else()
  	find_package(ENet REQUIRED)
  	find_package(yaml-cpp REQUIRED)
-diff --git a/dependencies/SDL2_mixer/CMakeLists.txt b/dependencies/SDL2_mixer/CMakeLists.txt
-new file mode 100644
-index 0000000..23ce255
---- /dev/null
-+++ b/dependencies/SDL2_mixer/CMakeLists.txt
-@@ -0,0 +1,8 @@
-+cmake_minimum_required(VERSION 2.8)
-+project(SDL2_mixer)
-+include(ExternalProject)
-+ExternalProject_Add(libSDL2_mixer
-+    HG_REPOSITORY http://hg.libsdl.org/SDL_mixer/
-+    SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}
-+    CONFIGURE_COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/configure --prefix=${CMAKE_CURRENT_SOURCE_DIR}/build --disable-music-mod --disable-music-midi --disable-music-mp3
-+    BUILD_COMMAND ${MAKE})
-diff --git a/src/common/sfx.cpp b/src/common/sfx.cpp
-index 4b9b31c..a5ba926 100644
---- a/src/common/sfx.cpp
-+++ b/src/common/sfx.cpp
-@@ -83,7 +83,8 @@ bool sfxSound::init(const string& filename)
- 		reset();
- 
- 	cout << "load " << filename << "..." << endl;
--	sfx = Mix_LoadWAV(filename.c_str());
-+	//sfx = Mix_LoadWAV(filename.c_str());
-+	sfx = NULL;
- 
-     if (sfx == NULL) {
- 		printf(" failed loading %s\n", filename.c_str());
-
 ```
 
-### Build steps
+### 3. Build SMW
 
 ```sh
 unzip data.zip
 mkdir build_js && cd build_js
 emconfigure cmake .. -DNO_NETWORK=1 -DDISABLE_SYSLIB_CHECKS=1 -DUSE_SDL2_LIBS=1
-emmake make libSDL2_mixer # run this too if you get SDL_mixer.h error
 emmake make smw
 ```
+
+This will create `smw.bc`.
+
+### 4. Link SDL2_mixer to SMW
+
+You have to use all the same C/C++ build flags for linking too:
+
+```sh
+emcc -o smw.html \
+  ./Binaries/Release/smw.bc \
+  ../dependencies/SDL2_mixer/installdir/lib/libSDL2_mixer-2.0.so.0.0.1 \
+  -s USE_SDL=2 -s USE_SDL_IMAGE=2 -s SDL2_IMAGE_FORMATS='["png","bmp"]' \
+  -s USE_ZLIB=1 -s USE_OGG=1 -s USE_VORBIS=1 \
+  -s ALLOW_MEMORY_GROWTH=1 -s DISABLE_EXCEPTION_CATCHING=0 -s EXCEPTION_DEBUG=1 \
+  -O3 --preload-file ../data@data
+```
+
+(Don't worry about the `unresolved symbol: _Exit` warning)
+
+### 5. Enjoy
+
+You should now have `smw.html`, ready to play!
