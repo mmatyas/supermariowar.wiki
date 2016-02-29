@@ -26,4 +26,4 @@ apt-get install build-essential g++ git \
     cmake libsdl1.2-dev libsdl-image1.2-dev libsdl-mixer1.2-dev
 ```
 
-Now you can continue with cloning the repository (eg. in `/root`) and following the Linux instructions. If you want to build for the first-gen Raspberry, you might have to call CMake as `cmake .. -DARM_OVERRIDE_ARCH=armv6l` to avoid linking errors. For other devices, you might need to edit the compiler flags as described above.
+Now you can continue with cloning the repository (eg. in `/root`) and following the Linux instructions. If your build target needs different build parameters than the default, you can call CMake as `cmake .. -DDISABLE_DEFAULT_CFLAGS`, and define `CFLAGS` and `CXXFLAGS` manually.
