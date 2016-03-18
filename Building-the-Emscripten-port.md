@@ -3,6 +3,7 @@
 I'll download it to `dependencies/SDL2_mixer`, build in `dependencies/SDL2_mixer/build`, and `make install` to `dependencies/SDL2_mixer/installdir`. You can use different locations, just don't forget to change the paths in the following steps.
 
 ```sh
+cd dependencies
 hg clone https://hg.libsdl.org/SDL_mixer SDL2_mixer
 cd SDL2_mixer
 mkdir build && cd build
