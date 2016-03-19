@@ -10,7 +10,7 @@ mkdir build && cd build
 emconfigure ../configure \
   CFLAGS="-O3 -s USE_OGG=1 -s USE_VORBIS=1" \
   --prefix=`pwd`/../installdir \
-  --disable-sdltest --disable-shared \
+  --disable-sdltest --enable-shared \
   --enable-music-ogg --disable-music-mp3 \
   --disable-music-flac --disable-music-midi --disable-music-mod
 emmake make install
@@ -57,7 +57,7 @@ You have to use all the same C/C++ build flags for linking too:
 ```sh
 emcc -o smw.html \
   ./Binaries/Release/smw.bc \
-  ../dependencies/SDL2_mixer/installdir/lib/libSDL2_mixer-2.0.so.0.0.1 \
+  ../dependencies/SDL2_mixer/installdir/lib/libSDL2_mixer.so \
   -s USE_SDL=2 -s USE_SDL_IMAGE=2 -s SDL2_IMAGE_FORMATS='["png","bmp"]' \
   -s USE_ZLIB=1 -s USE_OGG=1 -s USE_VORBIS=1 \
   -s ALLOW_MEMORY_GROWTH=1 -s DISABLE_EXCEPTION_CATCHING=0 -s EXCEPTION_DEBUG=1 \
