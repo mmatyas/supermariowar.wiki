@@ -4,7 +4,9 @@ I'll download it to `dependencies/SDL2_mixer`, build in `dependencies/SDL2_mixer
 
 ```sh
 cd dependencies
-hg clone https://hg.libsdl.org/SDL_mixer SDL2_mixer
+wget https://www.libsdl.org/projects/SDL_mixer/release/SDL2_mixer-2.0.1.tar.gz
+tar xzf SDL2_mixer-2.0.1.tar.gz
+ln -s SDL2_mixer-2.0.1 SDL2_mixer
 cd SDL2_mixer
 mkdir build && cd build
 emconfigure ../configure \
