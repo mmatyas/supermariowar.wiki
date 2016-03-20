@@ -1,3 +1,5 @@
+The following steps were tested using Emscripten 1.35.0:
+
 ### 1. Build SDL2_mixer
 
 I'll download it to `dependencies/SDL2_mixer`, build in `dependencies/SDL2_mixer/build`, and `make install` to `dependencies/SDL2_mixer/installdir`. You can use different locations, just don't forget to change the paths in the following steps.
