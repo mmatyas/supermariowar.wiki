@@ -46,7 +46,7 @@ index fb20bb5..cddfdcf 100644
 ```sh
 unzip data.zip
 mkdir build_js && cd build_js
-emconfigure cmake .. -DNO_NETWORK=1 -DDISABLE_SYSLIB_CHECKS=1 -DUSE_SDL2_LIBS=1
+emcmake cmake .. -DNO_NETWORK=1 -DDISABLE_SYSLIB_CHECKS=1 -DUSE_SDL2_LIBS=1
 emmake make smw
 ```
 
