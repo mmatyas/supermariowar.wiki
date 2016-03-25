@@ -1,3 +1,5 @@
+### Using QEMU rootfs
+
 For example, here is how to set up a simple build environment for the Raspbery Pi on Ubuntu 14.04:
 
 ```sh
