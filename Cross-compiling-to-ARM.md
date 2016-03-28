@@ -29,3 +29,18 @@ apt-get install build-essential g++ git \
 ```
 
 Now you can continue with cloning the repository (eg. in `/root`) and following the Linux instructions. If your build target needs different build parameters than the default, you can call CMake as `cmake .. -DDISABLE_DEFAULT_CFLAGS=1`, and define `CFLAGS` and `CXXFLAGS` manually.
+
+
+### Using a cross compiler
+
+Please consult your friendly local wizard or sorcerer. The general steps:
+
+- Install or set up the cross compiler for your device (eg. `g++-arm-linux-gnueabihf`)
+- Check if you have the dependencies
+  - If your cross compiler package includes SDL, SDL_image, SDL_mixer (or SDL2*) and zlib, you're good to go
+  - If not, install them on your device or in a rootfs (if your device runs some kind of Linux/Unix), and copy them to your computer
+  - If this isn't possible, build SDL/SDL2 and zlib yourself, using the cross compiler. You might need to adjust SDL if it doesn't support your device
+- Create a CMake toolchain file for the cross compiler
+- Run CMake with the toolchain file, then run `make`
+
+
