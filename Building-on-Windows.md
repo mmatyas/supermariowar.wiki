@@ -1,4 +1,6 @@
-### Using CodeBlocks + MinGW + SDL2
+### Using any IDE + SDL2 graphics
+
+In this example, I'll use CodeBlocks, but the steps are mostly the same for eg. Visual Studio too.
 
 1. Clone the repository, including submodules (see *Get the code*)
 2. Install the [latest CodeBlocks + MinGW](http://www.codeblocks.org/downloads/26) (`codeblocks-16.01mingw-setup.exe` at the time of writing)
