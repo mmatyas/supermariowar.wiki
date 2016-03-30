@@ -6,6 +6,7 @@ In this example, I'll use CodeBlocks, but the steps are mostly the same for eg. 
 2. Install the [latest CodeBlocks + MinGW](http://www.codeblocks.org/downloads/26) (`codeblocks-16.01mingw-setup.exe` at the time of writing)
 3. Install the [latest CMake](https://cmake.org/download/)
 4. Get the dependencies:
+  - Note: To extract tar.gz files, you can use eg. 7z, WinRAR, Total Commander, ...
   - Download the [SDL2 dev files](https://www.libsdl.org/download-2.0.php) for MinGW (SDL2-devel-2.x.x-mingw.tar.gz), and extract it somewhere
   - Download [SDL2 image](https://www.libsdl.org/projects/SDL_image) for MinGW (SDL2_image-devel-2.x.x-mingw.tar.gz), and etract it to the same place as SDL2
   - Download [SDL2 mixer](https://www.libsdl.org/projects/SDL_mixer) for MinGW (SDL2_mixer-devel-2.x.x-mingw.tar.gz), and etract it to the same place as SDL2
