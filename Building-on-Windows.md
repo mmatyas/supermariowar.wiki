@@ -16,6 +16,9 @@ In this example, I'll use CodeBlocks, but the steps are mostly the same for eg. 
   - Click New
   - Set `SDL2DIR` as name, then type in the full path to one one of the architecture inside the directory where you've extracted SDL2. For example, `C:\SDL2-2.0.4\i686-w64-mingw32` (note: I recommend `i686`, the `x86_64` version may need additional tweaking).
   - Press Ok, Ok, Ok
+6. There's a CMake/MinGW bug (as.exe error), to fix it:
+  - open the install location of CodeBlocks, and enter the MinGW dir
+  - copy all the DLLs from `bin` to `mingw32/bin`
 6. Create a build directory somewhere
 7. Open CMake,
   - `Where is the source code`: open the directory of supermariowar
