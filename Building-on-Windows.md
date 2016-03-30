@@ -24,9 +24,8 @@ In this example, I'll use CodeBlocks, but the steps are mostly the same for eg. 
   - `Where is the source code`: open the directory of supermariowar
   - `Where to build`: open the build directory you've just created
   - Click Add entry, set `ZLIB_ROOT` as name, `PATH` as type, then set the directory to where you've extracted zlib
+  - Click Add entry, set `USE_SDL2_LIBS` as name, `BOOL` as type, and tick in the checkbox (Value)
   - Click Configure. Select `CodeBlock - MinGW`.
-  - Turn on `Use SDL2 libs`
-  - Click Configure again.
   - If everything works, click Generate.
 8. Open the build directory, open the CodeBlocks project file. Select `smw` as build target, then start the build.
 
