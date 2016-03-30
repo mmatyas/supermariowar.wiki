@@ -8,7 +8,7 @@ In this example, I'll use CodeBlocks, but the steps are mostly the same for eg. 
 4. Get the dependencies:
   - Download the [SDL2 dev files](https://www.libsdl.org/download-2.0.php) for MinGW (SDL2-devel-2.x.x-mingw.tar.gz), and extract it somewhere
   - Download [SDL2 image](https://www.libsdl.org/projects/SDL_image) for MinGW (SDL2_image-devel-2.x.x-mingw.tar.gz), and etract it to the same place as SDL2
-  - Download [SDL2 mixer](https://www.libsdl.org/projects/SDL_image) for MinGW (SDL2_mixer-devel-2.x.x-mingw.tar.gz), and etract it to the same place as SDL2
+  - Download [SDL2 mixer](https://www.libsdl.org/projects/SDL_mixer) for MinGW (SDL2_mixer-devel-2.x.x-mingw.tar.gz), and etract it to the same place as SDL2
   - Download [zlib](http://www.zlib.net/) compiled DLL, version 1.2.8, zipfile format, and extract it somewhere
 5. Set the SDL2DIR environment variable:
   - on Windows 7: Control Panel -> System -> Advanced System Settings -> Environment Variables
