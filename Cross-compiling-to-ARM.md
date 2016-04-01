@@ -1,3 +1,58 @@
+### Using Debian Jessie rootfs
+
+This could be a really fast building environment, but it didn't work correctly on my Pi1, and I'm too tired to properly set it up. The steps:
+
+```sh
+# Install the Jessie rootfs
+sudo apt-get install debootstrap
+sudo debootstrap --arch amd64 jessie jessie-rootfs
+sudo chroot x64-jessie /bin/bash
+```
+
+You are now inside the rootfs. To install the ARM cross compiler:
+
+```sh
+# Cross tools are in the Emdebian repository
+echo "deb http://emdebian.org/tools/debian/ jessie main" >> /etc/apt/sources.list.d/crosstools.list
+wget http://emdebian.org/tools/debian/emdebian-toolchain-archive.key
+apt-key add emdebian-toolchain-archive.key
+
+# Install
+dpkg --add-architecture armhf
+apt-get update
+apt-get install crossbuild-essential-armhf
+```
+
+Now install the dependencies:
+
+```sh
+apt-get install git cmake
+apt-get install zlib1g-dev:armhf
+apt-get install libsdl1.2-dev:armhf libsdl-image1.2-dev:armhf libsdl-mixer1.2-dev:armhf
+# apt-get install libsdl2-dev:armhf libsdl2-image-dev:armhf libsdl2-mixer-dev:armhf
+```
+
+And now build SMW:
+
+```sh
+# Create a new user, you can skip this if you want
+useradd -m build -s /bin/bash
+passwd build
+su - build
+
+# Get the code
+git clone --recursive https://github.com/mmatyas/supermariowar.git
+cd supermariowar/
+mkdir build
+cd build/
+
+# Build
+CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ \
+CFLAGS='-marm -march=armv6' CXXFLAGS='-marm -march=armv6' \
+cmake -DDISABLE_DEFAULT_CFLAGS=1 ..
+make
+```
+
 ### Using QEMU rootfs
 
 For example, here is how to set up a simple build environment for the Raspbery Pi on Ubuntu 14.04:
