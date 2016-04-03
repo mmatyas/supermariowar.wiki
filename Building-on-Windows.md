@@ -21,16 +21,16 @@ In this example, I'll use CodeBlocks, but the steps are mostly the same for eg. 
 6. There's a CMake/MinGW bug (as.exe error), to fix it:
   - open the install location of CodeBlocks, and enter the MinGW dir
   - copy all the DLLs from `bin` to `mingw32/bin`
-6. Create a build directory somewhere
-7. Open CMake,
+7. Create a build directory somewhere
+8. Open CMake,
   - `Where is the source code`: open the directory of supermariowar
   - `Where to build`: open the build directory you've just created
   - Click Add entry, set `ZLIB_ROOT` as name, `PATH` as type, then set the directory to where you've extracted zlib
   - Click Add entry, set `USE_SDL2_LIBS` as name, `BOOL` as type, and tick in the checkbox (Value)
   - Click Configure. Select `CodeBlock - MinGW`.
   - If everything works, click Generate.
-8. Open the build directory, open the CodeBlocks project file. Select `smw` as build target, then start the build.
-9. You'll now have the `smw.exe`. To run the game on its own, you will also need the DLLs located in the SDL directory's `bin` folder (eg. `i686-w64-mingw32\bin`), the DLL file in the zlib directory, and of course the data directory of the game.
+9. Open the build directory, open the CodeBlocks project file. Select `smw` as build target, then start the build.
+10. You'll now have the `smw.exe`. To run the game on its own, you will also need the DLLs located in the SDL directory's `bin` folder (eg. `i686-w64-mingw32\bin`), the DLL file in the zlib directory, and of course the data directory of the game.
 
 ### Using MSYS2
 
