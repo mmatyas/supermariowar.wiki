@@ -3,6 +3,8 @@
 In this example, I'll use CodeBlocks, but the steps are mostly the same for eg. Visual Studio too.
 
 1. Clone the repository, including submodules (see *Get the code*)
+  - a) use any GUI to do a recursive clone (that is, clone the submodules too)
+  - b) using the command line, `git clone --recursive https://github.com/mmatyas/supermariowar.git`
 2. Install the [latest CodeBlocks + MinGW](http://www.codeblocks.org/downloads/26) (`codeblocks-16.01mingw-setup.exe` at the time of writing)
 3. Install the [latest CMake](https://cmake.org/download/)
 4. Get the dependencies:
@@ -28,6 +30,7 @@ In this example, I'll use CodeBlocks, but the steps are mostly the same for eg. 
   - Click Configure. Select `CodeBlock - MinGW`.
   - If everything works, click Generate.
 8. Open the build directory, open the CodeBlocks project file. Select `smw` as build target, then start the build.
+9. You'll now have the `smw.exe`. To run the game on its own, you will also need the DLLs located in the SDL directory's `bin` folder (eg. `i686-w64-mingw32\bin`), the DLL file in the zlib directory, and of course the data directory of the game.
 
 ### Using MSYS2
 
