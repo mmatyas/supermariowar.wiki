@@ -36,7 +36,7 @@ In this example, I'll use CodeBlocks, but the steps are mostly the same for eg. 
 
 1. Clone the repository, including submodules (see *Get the code*)
 2. Install [MSYS2](https://msys2.github.io/), and open its terminal
-3. Install the required packages: `pacman --noconfirm --needed -Sy pkg-config mingw-w64-i686-toolchain mingw-w64-i686-cmake mingw-w64-i686-zlib mingw-w64-i686-SDL2 mingw-w64-i686-SDL2_image mingw-w64-i686-SDL2_mixer`
+3. Install the required packages: `pacman --noconfirm --needed -Sy pkg-config make mingw-w64-i686-toolchain mingw-w64-i686-cmake mingw-w64-i686-zlib mingw-w64-i686-SDL2 mingw-w64-i686-SDL2_image mingw-w64-i686-SDL2_mixer`
 4. `cd path/to/your/supermariowar; mkdir build; cd build`
 5. `cmake .. -G 'Unix Makefiles' -DUSE_SDL2_LIBS=1`
 6. `make smw`
