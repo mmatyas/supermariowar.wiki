@@ -1,6 +1,18 @@
 NOTE: You do not need to build the game manually if you just want to play. You can find the releases [here](https://github.com/mmatyas/supermariowar/releases). This section is for source code developers.
 
 
+### Using MSYS2
+
+This method is easier to set up, but you're expected to be somewhat familiar with the command line.
+
+1. Clone the repository, including submodules (see *Get the code*)
+2. Install [MSYS2](https://msys2.github.io/), and open its terminal (MSYS2 MINGW32)
+3. Install the required packages: `pacman --noconfirm --needed -Sy pkg-config make mingw-w64-i686-toolchain mingw-w64-i686-cmake mingw-w64-i686-zlib mingw-w64-i686-SDL2 mingw-w64-i686-SDL2_image mingw-w64-i686-SDL2_mixer`
+4. `cd path/to/your/supermariowar; mkdir build; cd build`
+5. `cmake .. -G 'Unix Makefiles' -DUSE_SDL2_LIBS=1`
+6. `make smw`
+
+
 ### Using any IDE + SDL2 graphics
 
 This method manually sets up the dependencies, but uses graphical applications.
@@ -35,15 +47,3 @@ In this example, I'll use CodeBlocks, but the steps are mostly the same for eg. 
   - If everything works, click Generate.
 9. Open the build directory, open the CodeBlocks project file. Select `smw` as build target, then start the build.
 10. You'll now have the `smw.exe`. To run the game on its own, you will also need the DLLs located in the SDL directory's `bin` folder (eg. `i686-w64-mingw32\bin`), the DLL file in the zlib directory, and of course the data directory of the game.
-
-
-### Using MSYS2
-
-This method is easier to set up, but you're expected to be somewhat familiar with the command line.
-
-1. Clone the repository, including submodules (see *Get the code*)
-2. Install [MSYS2](https://msys2.github.io/), and open its terminal (MSYS2 MINGW32)
-3. Install the required packages: `pacman --noconfirm --needed -Sy pkg-config make mingw-w64-i686-toolchain mingw-w64-i686-cmake mingw-w64-i686-zlib mingw-w64-i686-SDL2 mingw-w64-i686-SDL2_image mingw-w64-i686-SDL2_mixer`
-4. `cd path/to/your/supermariowar; mkdir build; cd build`
-5. `cmake .. -G 'Unix Makefiles' -DUSE_SDL2_LIBS=1`
-6. `make smw`
